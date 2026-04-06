@@ -11,6 +11,9 @@ export async function withLock<T>(
 	const timeoutMs = opts?.timeoutMs ?? 2 * 60 * 1000;
 	const start = Date.now();
 
+	// Ensure parent directory exists before attempting lock acquisition
+	await fs.mkdir(path.dirname(lockDir), { recursive: true });
+
 	while (true) {
 		try {
 			await fs.mkdir(lockDir);
